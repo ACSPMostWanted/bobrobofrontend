@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOB Self-Driving Dashboard</title>
+    <!-- Leaflet CSS & JS (CDN) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="/style.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div id="map"></div>
+
+<button id="pilotToggle" class="pilot-toggle">HIDE PILOT</button>
+
+<div id="controls">
+    <!-- Status -->
+    <span id="status-badge">🔴 DISCONNECTED</span>
+
+    <!-- Connection guide -->
+    <div class="help-box">
+        <strong>เชื่อมต่อก่อนใช้งาน</strong>
+        <div>ต่อ Wi‑Fi ชื่อ <b>BOB-WIFI</b> รหัสผ่าน <b>projectbob</b></div>
+        <div>ถ้ามี SSID เดิมอยู่แล้ว ให้เช็กว่าเชื่อมกับเครือข่ายนี้ก่อน</div>
+    </div>
+
+    <!-- Drive Controls -->
+    <div class="control-group">
+        <button class="btn-fwd" id="btnFwd">▲ FWD</button>
+        <button class="btn-stop" id="btnStop">⏹ STOP</button>
+        <button class="btn-bwd" id="btnBwd">▼ BWD</button>
+    </div>
+
+    <!-- Speed Slider -->
+    <div class="control-group">
+        <label>SPD</label>
+        <input type="range" id="speedSlider" min="0" max="255" value="70">
+        <span id="speedVal" style="min-width:30px; font-size:13px;">70</span>
+    </div>
+
+    <!-- Steering Slider with Fine/Coarse Toggle -->
+    <div class="control-group" style="flex-direction:column; align-items:center; gap:2px;">
+        <div style="display:flex; align-items:center; gap:8px; width:100%;">
+            <label>STEER</label>
+            <input type="range" id="steerSlider" min="45" max="135" value="90" step="15">
+            <span id="steerVal" style="min-width:30px; font-size:13px;">90</span>
+            <button class="btn-toggle active" id="toggleSteerMode">COARSE</button>
+        </div>
+        <div class="steer-labels">
+            <span>RIGHT</span>
+            <span style="color:#888;">|</span>
+            <span>LEFT</span>
+        </div>
+    </div>
+
+    <!-- Keyboard hint -->
+    <div class="key-hint">WASD = เดินหน้า / ถอยหลัง / เลี้ยวซ้าย / ขวา</div>
+    <div class="key-hint">หรือใช้ปุ่มขับด้านล่างได้</div>
+
+    <!-- Movement presets -->
+    <div class="movement-panel">
+        <div class="movement-head">
+            <strong>Movements</strong>
+            <span id="movementState">running: - | active: - | step: - | record: off</span>
+        </div>
+        <div class="movement-row">
+            <label for="movementId">ID</label>
+            <input id="movementId" type="text" placeholder="pointA" />
+        </div>
+        <div class="movement-actions">
+            <button class="btn-toggle active" id="btnRecordMovement">RECORD</button>
+            <button class="btn-toggle" id="btnClearMovement">CLEAR</button>
+            <button class="btn-fwd" id="btnSaveMovement">SAVE</button>
+            <button class="btn-fwd" id="btnRunMovement">RUN</button>
+            <button class="btn-stop" id="btnStopMovement">STOP</button>
+        </div>
+        <div id="recordedPreview" class="recorded-preview">No recorded steps yet</div>
+        <div class="movement-actions">
+            <button class="btn-toggle active" id="btnRefreshMovements">REFRESH</button>
+        </div>
+        <div id="movementList" class="movement-list"></div>
+    </div>
+
+    <!-- Info -->
+    <div class="telemetry-box" id="gpsInfo">
+        <div>LAT: --</div>
+        <div>LNG: --</div>
+        <div>LIDAR: --</div>
+        <div>RUN: --</div>
+    </div>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>

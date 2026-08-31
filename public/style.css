@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #1a1a1a;
+}
+
+#map {
+    flex: 1;
+    width: 100%;
+    background: #2d2d2d;
+}
+
+/* Control Panel - Floating at bottom */
+#controls {
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-top: 2px solid #00d4ff;
+    color: white;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    resize: vertical;
+    overflow: auto;
+    min-height: 180px;
+    max-height: 70vh;
+}
+
+#controls.collapsed {
+    display: none;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #252525;
+    padding: 6px 14px;
+    border-radius: 30px;
+    border: 1px solid #444;
+}
+
+.help-box {
+    font-size: 12px;
+    color: #ddd;
+    background: #202020;
+    padding: 8px 12px;
+    border-radius: 14px;
+    border: 1px solid #3a3a3a;
+    line-height: 1.4;
+    max-width: 320px;
+}
+
+.movement-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100%, 420px);
+    background: #1f1f1f;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #333;
+    color: #ddd;
+}
+
+.movement-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.movement-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.movement-row input,
+.movement-panel textarea {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+.movement-panel textarea {
+    min-height: 110px;
+    resize: vertical;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.movement-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.recorded-preview {
+    font-size: 12px;
+    color: #d8d8d8;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.movement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow: auto;
+}
+
+.movement-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #252525;
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.movement-item strong {
+    font-size: 13px;
+}
+
+.movement-item small {
+    color: #aaa;
+}
+
+.telemetry-box {
+    font-size: 12px;
+    color: #cfcfcf;
+    background: #202020;
+    padding: 8px 12px;
+    border-radius: 14px;
+    border: 1px solid #3a3a3a;
+    line-height: 1.5;
+    min-width: 160px;
+}
+
+.control-group label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+.btn-fwd {
+    background: #00c853;
+    color: black;
+}
+
+.btn-bwd {
+    background: #ff9100;
+    color: black;
+}
+
+.btn-stop {
+    background: #ff1744;
+    color: white;
+    box-shadow: 0 0 15px #ff174488;
+}
+
+.btn-stop:hover {
+    background: #d50000;
+}
+
+/* Toggle button for fine/coarse steering */
+.btn-toggle {
+    background: #555;
+    color: #fff;
+    padding: 2px 12px;
+    font-size: 11px;
+    border-radius: 30px;
+    border: 1px solid #777;
+    letter-spacing: 0.5px;
+}
+
+.btn-toggle.active {
+    background: #00d4ff;
+    color: #000;
+    border-color: #00d4ff;
+}
+
+input[type="range"] {
+    width: 100px;
+    height: 4px;
+    -webkit-appearance: none;
+    background: #555;
+    border-radius: 2px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00d4ff;
+    cursor: pointer;
+}
+
+/* Steering direction labels */
+.steer-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #aaa;
+    width: 100px;
+    margin-top: 2px;
+}
+
+.steer-labels span:first-child {
+    color: #ff6b6b;
+}
+
+/* Right */
+.steer-labels span:last-child {
+    color: #4ecdc4;
+}
+
+/* Left */
+
+#status-badge {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #ff1744;
+    color: white;
+}
+
+#status-badge.connected {
+    background: #00c853;
+}
+
+.pilot-toggle {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1100;
+    background: #00d4ff;
+    color: #000;
+    border: 1px solid #00d4ff;
+    padding: 8px 12px;
+    border-radius: 999px;
+}
+
+.key-hint {
+    font-size: 10px;
+    color: #666;
+    background: #1f1f1f;
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    #controls {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .control-group {
+        padding: 4px 10px;
+    }
+
+    input[type="range"] {
+        width: 70px;
+    }
+
+    .steer-labels {
+        width: 70px;
+    }
+}
